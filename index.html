@@ -1,211 +1,785 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cancun Packing Checklist</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 16px;
-            padding-bottom: 80px;
-        }
-        h1 { font-size: 1.4rem; margin-bottom: 4px; }
-        .subtitle { font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px; }
-        .priority { font-size: 0.75rem; color: #fbbf24; margin-bottom: 16px; }
-        .section {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
-        .section-title {
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .count { font-size: 0.7rem; color: #94a3b8; }
-        .item {
-            display: flex;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid #334155;
-            align-items: center;
-        }
-        .item:last-child { border-bottom: none; }
-        input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #22c55e;
-        }
-        .label { font-size: 0.9rem; }
-        .sub { margin-left: 32px; }
-        .sub .label { font-size: 0.85rem; color: #cbd5e1; }
-        .skip { background: #7f1d1d; }
-        .skip .section-title { color: #fca5a5; }
-        .progress-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #1e293b;
-            padding: 12px 16px;
-            border-top: 1px solid #334155;
-        }
-        .progress-track {
-            background: #334155;
-            height: 8px;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 6px;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #22c55e, #3b82f6);
-            width: 0%;
-            transition: width 0.3s;
-        }
-        .progress-text {
-            font-size: 0.8rem;
-            color: #94a3b8;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧳 Cancun Family Packing</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F0EBE1;
+    --ocean: #0891B2;
+    --ocean-light: #E0F7FA;
+    --ocean-dark: #0E7490;
+    --coral: #F97066;
+    --palm: #059669;
+    --palm-light: #D1FAE5;
+    --sunset: #F59E0B;
+    --night: #1E293B;
+    --grey-100: #F1F5F9;
+    --grey-200: #E2E8F0;
+    --grey-300: #CBD5E1;
+    --grey-400: #94A3B8;
+    --grey-500: #64748B;
+    --white: #F7F3EB;
+    --radius: 14px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Outfit’, sans-serif;
+background: var(–sand);
+color: var(–night);
+min-height: 100vh;
+padding-bottom: 100px;
+}
+
+/* Header */
+.header {
+background: linear-gradient(135deg, var(–ocean) 0%, var(–ocean-dark) 50%, #065F6B 100%);
+padding: 2rem 1.25rem 1.5rem;
+color: white;
+position: relative;
+overflow: hidden;
+}
+
+.header::before {
+content: ‘’;
+position: absolute;
+top: -40%;
+right: -20%;
+width: 300px;
+height: 300px;
+background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+border-radius: 50%;
+}
+
+.header::after {
+content: ‘🌴’;
+position: absolute;
+top: 12px;
+right: 16px;
+font-size: 2.5rem;
+opacity: 0.3;
+}
+
+.header h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.75rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+margin-bottom: 0.25rem;
+}
+
+.header .subtitle {
+font-size: 0.85rem;
+opacity: 0.85;
+font-weight: 300;
+letter-spacing: 0.3px;
+}
+
+/* Progress bar */
+.progress-bar-container {
+background: rgba(255,255,255,0.15);
+border-radius: 100px;
+height: 8px;
+margin-top: 1rem;
+overflow: hidden;
+}
+
+.progress-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–sunset), var(–coral));
+border-radius: 100px;
+transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+width: 0%;
+}
+
+.progress-text {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 0.5rem;
+font-size: 0.8rem;
+font-weight: 500;
+opacity: 0.9;
+}
+
+/* Priority badge */
+.priority-badge {
+display: inline-block;
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(4px);
+border: 1px solid rgba(255,255,255,0.2);
+padding: 0.3rem 0.75rem;
+border-radius: 100px;
+font-size: 0.75rem;
+font-weight: 500;
+margin-top: 0.5rem;
+letter-spacing: 0.5px;
+}
+
+/* Categories */
+.categories {
+padding: 1rem;
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+
+.category {
+background: var(–white);
+border-radius: var(–radius);
+box-shadow: var(–shadow-sm);
+overflow: hidden;
+transition: box-shadow 0.2s;
+}
+
+.category:hover {
+box-shadow: var(–shadow-md);
+}
+
+.category-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1rem 1.25rem;
+cursor: pointer;
+user-select: none;
+-webkit-user-select: none;
+transition: background 0.15s;
+}
+
+.category-header:active {
+background: var(–grey-100);
+}
+
+.category-header-left {
+display: flex;
+align-items: center;
+gap: 0.65rem;
+}
+
+.category-icon {
+font-size: 1.4rem;
+width: 36px;
+height: 36px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 10px;
+flex-shrink: 0;
+}
+
+.category-title {
+font-weight: 700;
+font-size: 0.95rem;
+letter-spacing: -0.2px;
+}
+
+.category-count {
+font-size: 0.75rem;
+font-weight: 500;
+color: var(–grey-400);
+background: var(–grey-100);
+padding: 0.2rem 0.6rem;
+border-radius: 100px;
+white-space: nowrap;
+}
+
+.category-count.all-done {
+background: var(–palm-light);
+color: var(–palm);
+}
+
+.chevron {
+width: 20px;
+height: 20px;
+color: var(–grey-300);
+transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+flex-shrink: 0;
+margin-left: 0.5rem;
+}
+
+.category.collapsed .chevron {
+transform: rotate(-90deg);
+}
+
+.category-body {
+overflow: hidden;
+transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category.collapsed .category-body {
+max-height: 0 !important;
+}
+
+/* Items */
+.items-list {
+padding: 0 0.75rem 0.75rem;
+}
+
+.item {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+padding: 0.7rem 0.5rem;
+border-radius: 10px;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+cursor: pointer;
+-webkit-user-select: none;
+user-select: none;
+position: relative;
+}
+
+.item:active {
+background: var(–grey-100);
+transform: scale(0.98);
+}
+
+.item + .item {
+border-top: 1px solid var(–grey-100);
+}
+
+/* Checkbox */
+.checkbox {
+width: 24px;
+height: 24px;
+border-radius: 50%;
+border: 2.5px solid var(–grey-300);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+}
+
+.item.checked .checkbox {
+border-color: var(–palm);
+background: var(–palm);
+animation: checkBounce 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes checkBounce {
+0% { transform: scale(1); }
+30% { transform: scale(1.25); }
+60% { transform: scale(0.9); }
+100% { transform: scale(1); }
+}
+
+.checkmark {
+opacity: 0;
+transform: scale(0);
+transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item.checked .checkmark {
+opacity: 1;
+transform: scale(1);
+}
+
+.checkmark svg {
+width: 14px;
+height: 14px;
+color: white;
+}
+
+.item-text {
+font-size: 0.9rem;
+font-weight: 400;
+color: var(–night);
+transition: all 0.3s;
+line-height: 1.35;
+}
+
+.item.checked .item-text {
+color: var(–grey-400);
+text-decoration: line-through;
+text-decoration-color: var(–grey-300);
+}
+
+/* Divider between unpacked and packed */
+.packed-divider {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.5rem 0.5rem 0.25rem;
+margin-top: 0.25rem;
+}
+
+.packed-divider-line {
+flex: 1;
+height: 1px;
+background: var(–grey-200);
+}
+
+.packed-divider-text {
+font-size: 0.7rem;
+font-weight: 600;
+color: var(–grey-400);
+text-transform: uppercase;
+letter-spacing: 1px;
+white-space: nowrap;
+}
+
+/* Item moving animation */
+.item.moving-down {
+animation: slideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item.moving-up {
+animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+0% { opacity: 0.5; transform: translateY(-10px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+0% { opacity: 0.5; transform: translateY(10px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Skip section */
+.skip-section {
+background: var(–white);
+border-radius: var(–radius);
+box-shadow: var(–shadow-sm);
+margin: 0 1rem;
+overflow: hidden;
+border: 2px dashed var(–grey-200);
+}
+
+.skip-section .category-header {
+padding: 0.85rem 1.25rem;
+}
+
+.skip-items {
+padding: 0 1rem 1rem;
+}
+
+.skip-item {
+display: flex;
+align-items: center;
+gap: 0.6rem;
+padding: 0.45rem 0;
+font-size: 0.85rem;
+color: var(–grey-500);
+}
+
+.skip-x {
+color: var(–coral);
+font-weight: 700;
+font-size: 0.8rem;
+}
+
+/* Reset button */
+.reset-container {
+padding: 2rem 1rem;
+text-align: center;
+}
+
+.reset-btn {
+background: none;
+border: 2px solid var(–grey-200);
+color: var(–grey-400);
+font-family: ‘Outfit’, sans-serif;
+font-size: 0.8rem;
+font-weight: 600;
+padding: 0.6rem 1.5rem;
+border-radius: 100px;
+cursor: pointer;
+transition: all 0.2s;
+letter-spacing: 0.5px;
+}
+
+.reset-btn:active {
+background: var(–coral);
+color: white;
+border-color: var(–coral);
+}
+
+/* Color themes per category */
+.cat-sun .category-icon { background: #FEF3C7; }
+.cat-sun .category-count.all-done,
+.cat-sleep .category-count.all-done,
+.cat-snacks .category-count.all-done,
+.cat-clothing .category-count.all-done,
+.cat-diapers .category-count.all-done,
+.cat-health .category-count.all-done,
+.cat-carryon .category-count.all-done {
+background: var(–palm-light);
+color: var(–palm);
+}
+.cat-sleep .category-icon { background: #EDE9FE; }
+.cat-snacks .category-icon { background: #FEE2E2; }
+.cat-clothing .category-icon { background: #DBEAFE; }
+.cat-diapers .category-icon { background: #FCE7F3; }
+.cat-health .category-icon { background: #D1FAE5; }
+.cat-carryon .category-icon { background: #FEF3C7; }
+
+/* Completed celebration */
+.all-packed-banner {
+display: none;
+background: linear-gradient(135deg, var(–palm), #10B981);
+color: white;
+text-align: center;
+padding: 1.25rem;
+margin: 0 1rem;
+border-radius: var(–radius);
+font-weight: 600;
+font-size: 1.1rem;
+box-shadow: var(–shadow-md);
+animation: celebratePop 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.all-packed-banner.visible {
+display: block;
+}
+
+@keyframes celebratePop {
+0% { transform: scale(0.9); opacity: 0; }
+60% { transform: scale(1.03); }
+100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
 </head>
 <body>
-    <h1>🧳 CANCUN FAMILY PACKING</h1>
-    <p class="subtitle">RIU Costa Mujeres | Jan 24–29 (5 nights)</p>
-    <p class="priority">Priority: Sun → Sleep → Snacks</p>
 
-    <div class="section">
-        <div class="section-title">🔆 SUN PROTECTION <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Reef-safe sunscreen (2 full size)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">After-sun / aloe</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Swimsuits (2 each)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Rash guard (1)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Hat</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Sunglasses</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Rash guards (2 each)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Swimsuits (2 each)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Swim diapers (full pack)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Sun hats</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Water shoes</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Lightweight long-sleeve cover</span></div>
+<div class="header">
+  <h1>🧳 Cancun Packing</h1>
+  <div class="subtitle">RIU Costa Mujeres · Jan 24–29 (5 nights)</div>
+  <div class="priority-badge">☀️ Priority: Sun → Sleep → Snacks</div>
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-text">
+    <span id="progressLabel">0 packed</span>
+    <span id="progressPercent">0%</span>
+  </div>
+</div>
+
+<div class="all-packed-banner" id="allPackedBanner">
+  🎉 All packed! Cancun here you come!
+</div>
+
+<div class="categories" id="categoriesContainer"></div>
+
+<div class="skip-section">
+  <div class="category-header" onclick="toggleSkip()">
+    <div class="category-header-left">
+      <div class="category-icon" style="background:#FEE2E2;">❌</div>
+      <div class="category-title">Don't Pack</div>
     </div>
+    <svg class="chevron" id="skipChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </div>
+  <div class="skip-items" id="skipItems">
+    <div class="skip-item"><span class="skip-x">✕</span> Towels</div>
+    <div class="skip-item"><span class="skip-x">✕</span> Large toys</div>
+    <div class="skip-item"><span class="skip-x">✕</span> Too many shoes</div>
+    <div class="skip-item"><span class="skip-x">✕</span> Full-size toiletries (except sunscreen)</div>
+  </div>
+</div>
 
-    <div class="section">
-        <div class="section-title">😴 SLEEP <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Sound machine</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Sleep sacks</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Loveys</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Pajamas - Baby (3–4)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Pajamas - Toddler (2–3)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Baby monitor (if used at home)</span></div>
-    </div>
+<div class="reset-container">
+  <button class="reset-btn" onclick="resetAll()">RESET ALL</button>
+</div>
 
-    <div class="section">
-        <div class="section-title">🍓 SNACKS & FEEDING <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Pouches (12–15)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Toddler bars/crackers</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Yogurt melts / dry snacks</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Reusable snack cup</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Sippy / straw cups</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Bottles + formula (if needed)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Bibs (2)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Wet/dry bag</span></div>
-    </div>
+<script>
+const DATA = [
+  {
+    id: 'sun', icon: '🔆', title: 'Sun Protection', colorClass: 'cat-sun',
+    items: [
+      'Reef-safe sunscreen (2 full size)',
+      'After-sun / aloe',
+      'Adults: Swimsuits (2 each)',
+      'Adults: Rash guard (1)',
+      'Adults: Hat',
+      'Adults: Sunglasses',
+      'Boys: Rash guards (2 each)',
+      'Boys: Swimsuits (2 each)',
+      'Boys: Swim diapers (full pack)',
+      'Boys: Sun hats',
+      'Boys: Water shoes',
+      'Boys: Lightweight long-sleeve cover'
+    ]
+  },
+  {
+    id: 'sleep', icon: '😴', title: 'Sleep', colorClass: 'cat-sleep',
+    items: [
+      'Sound machine',
+      'Sleep sacks',
+      'Loveys',
+      'Pajamas – Baby (3–4)',
+      'Pajamas – Toddler (2–3)',
+      'Baby monitor (if used at home)'
+    ]
+  },
+  {
+    id: 'snacks', icon: '🍓', title: 'Snacks & Feeding', colorClass: 'cat-snacks',
+    items: [
+      'Pouches (12–15)',
+      'Toddler bars / crackers',
+      'Yogurt melts / dry snacks',
+      'Reusable snack cup',
+      'Sippy / straw cups',
+      'Bottles + formula (if needed)',
+      'Bibs (2)',
+      'Wet / dry bag'
+    ]
+  },
+  {
+    id: 'clothing', icon: '👕', title: 'Clothing', colorClass: 'cat-clothing',
+    items: [
+      'Adults: Day outfits (3 each)',
+      'Adults: Dinner outfit (1 each)',
+      'Adults: Light sweater / wrap',
+      'Adults: Sleepwear',
+      'Adults: Underwear',
+      'Adults: Flip-flops',
+      'Adults: Walking sandals / shoes',
+      'Boys: Baby outfits (8–10)',
+      'Boys: Toddler outfits (5–6)',
+      'Boys: Extra PJs',
+      'Boys: Socks (minimal)',
+      'Boys: Light hoodie each'
+    ]
+  },
+  {
+    id: 'diapers', icon: '🍼', title: 'Diapers & Care', colorClass: 'cat-diapers',
+    items: [
+      'Diapers (travel days + 3 days)',
+      'Wipes',
+      'Diaper cream',
+      'Travel changing pad'
+    ]
+  },
+  {
+    id: 'health', icon: '🩺', title: 'Health & Toiletries', colorClass: 'cat-health',
+    items: [
+      "Kids' Tylenol / Motrin",
+      'Thermometer',
+      'Bug spray (baby-safe)',
+      'Band-Aids',
+      'Adult medications',
+      'Electrolyte packets',
+      'Toiletries (travel size)'
+    ]
+  },
+  {
+    id: 'carryon', icon: '🎒', title: 'Carry-On Essentials', colorClass: 'cat-carryon',
+    items: [
+      'Passports',
+      'Snacks (extra)',
+      'Diapers + wipes (flight + buffer)',
+      'Change of clothes for each child',
+      'Comfort toy / lovey',
+      'Baby carrier',
+      'Chargers + power bank'
+    ]
+  }
+];
 
-    <div class="section">
-        <div class="section-title">👕 CLOTHING <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Day outfits (3 each)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Dinner outfit (1 each)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Light sweater / wrap</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Sleepwear</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Underwear</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Flip-flops</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adults: Walking sandals/shoes</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Baby outfits (8–10)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Toddler outfits (5–6)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Extra PJs</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Socks (minimal)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Boys: Light hoodie each</span></div>
-    </div>
+// State
+let state = loadState();
 
-    <div class="section">
-        <div class="section-title">🍼 DIAPERS & CARE <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Diapers (travel days + 3 days)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Wipes</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Diaper cream</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Travel changing pad</span></div>
-    </div>
+function loadState() {
+  try {
+    const saved = localStorage.getItem('cancun-packing-v2');
+    return saved ? JSON.parse(saved) : {};
+  } catch { return {}; }
+}
 
-    <div class="section">
-        <div class="section-title">🩺 HEALTH & TOILETRIES <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Kids' Tylenol / Motrin</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Thermometer</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Bug spray (baby-safe)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Band-Aids</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Adult medications</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Electrolyte packets</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Toiletries (travel size)</span></div>
-    </div>
+function saveState() {
+  localStorage.setItem('cancun-packing-v2', JSON.stringify(state));
+}
 
-    <div class="section">
-        <div class="section-title">🎒 CARRY-ON ESSENTIALS <span class="count"></span></div>
-        <div class="item"><input type="checkbox"><span class="label">Passports</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Snacks (extra)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Diapers + wipes (flight + buffer)</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Change of clothes for each child</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Comfort toy/lovey</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Baby carrier</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Chargers + power bank</span></div>
-    </div>
+function isChecked(catId, itemIndex) {
+  return state[catId]?.includes(itemIndex) || false;
+}
 
-    <div class="section skip">
-        <div class="section-title">❌ SKIP (Don't Pack)</div>
-        <div class="item"><input type="checkbox"><span class="label">Towels</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Large toys</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Too many shoes</span></div>
-        <div class="item"><input type="checkbox"><span class="label">Full-size toiletries (except sunscreen)</span></div>
-    </div>
+function toggleItem(catId, itemIndex) {
+  if (!state[catId]) state[catId] = [];
+  const idx = state[catId].indexOf(itemIndex);
+  if (idx === -1) {
+    state[catId].push(itemIndex);
+  } else {
+    state[catId].splice(idx, 1);
+  }
+  saveState();
+  renderCategory(catId);
+  updateProgress();
+}
 
-    <div class="progress-bar">
-        <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
-        <div class="progress-text"><span id="checked">0</span> / <span id="total">0</span> packed</div>
-    </div>
+function getCheckedCount(catId) {
+  return state[catId]?.length || 0;
+}
 
-    <script>
-        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-        const progress = document.getElementById('progress');
-        const checkedSpan = document.getElementById('checked');
-        const totalSpan = document.getElementById('total');
-        const STORAGE_KEY = 'cancun-packing';
+function getTotalItems() {
+  return DATA.reduce((sum, cat) => sum + cat.items.length, 0);
+}
 
-        totalSpan.textContent = checkboxes.length;
+function getTotalChecked() {
+  return DATA.reduce((sum, cat) => sum + getCheckedCount(cat.id), 0);
+}
 
-        // Load saved state
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        checkboxes.forEach((cb, i) => {
-            if (saved[i]) cb.checked = true;
-        });
+function updateProgress() {
+  const total = getTotalItems();
+  const checked = getTotalChecked();
+  const pct = Math.round((checked / total) * 100);
+  
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${checked} / ${total} packed`;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  
+  const banner = document.getElementById('allPackedBanner');
+  if (checked === total && total > 0) {
+    banner.classList.add('visible');
+  } else {
+    banner.classList.remove('visible');
+  }
+}
 
-        function update() {
-            const checked = document.querySelectorAll('input:checked').length;
-            checkedSpan.textContent = checked;
-            progress.style.width = (checked / checkboxes.length * 100) + '%';
-            // Save state
-            const state = Array.from(checkboxes).map(cb => cb.checked);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
+function renderCategory(catId) {
+  const cat = DATA.find(c => c.id === catId);
+  const container = document.getElementById('items-' + catId);
+  if (!container) return;
 
-        checkboxes.forEach(cb => cb.addEventListener('change', update));
-        update();
-    </script>
+  const unchecked = [];
+  const checked = [];
+
+  cat.items.forEach((text, i) => {
+    if (isChecked(catId, i)) {
+      checked.push({ text, index: i });
+    } else {
+      unchecked.push({ text, index: i });
+    }
+  });
+
+  let html = '';
+
+  // Unchecked items on top
+  unchecked.forEach(item => {
+    html += renderItem(catId, item.text, item.index, false);
+  });
+
+  // Divider + checked items at bottom
+  if (checked.length > 0 && unchecked.length > 0) {
+    html += `
+      <div class="packed-divider">
+        <div class="packed-divider-line"></div>
+        <div class="packed-divider-text">Packed</div>
+        <div class="packed-divider-line"></div>
+      </div>`;
+  }
+
+  checked.forEach(item => {
+    html += renderItem(catId, item.text, item.index, true);
+  });
+
+  container.innerHTML = html;
+
+  // Update count badge
+  const countEl = document.getElementById('count-' + catId);
+  const total = cat.items.length;
+  const done = checked.length;
+  countEl.textContent = `${done} / ${total}`;
+  if (done === total) {
+    countEl.classList.add('all-done');
+  } else {
+    countEl.classList.remove('all-done');
+  }
+}
+
+function renderItem(catId, text, index, checked) {
+  return `
+    <div class="item ${checked ? 'checked' : ''}" onclick="toggleItem('${catId}', ${index})">
+      <div class="checkbox">
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+      </div>
+      <span class="item-text">${text}</span>
+    </div>`;
+}
+
+function toggleCategory(catId) {
+  const el = document.getElementById('cat-' + catId);
+  el.classList.toggle('collapsed');
+  
+  // Save collapse state
+  try {
+    let collapsed = JSON.parse(localStorage.getItem('cancun-collapsed') || '{}');
+    collapsed[catId] = el.classList.contains('collapsed');
+    localStorage.setItem('cancun-collapsed', JSON.stringify(collapsed));
+  } catch {}
+}
+
+function toggleSkip() {
+  const items = document.getElementById('skipItems');
+  const chevron = document.getElementById('skipChevron');
+  if (items.style.display === 'none') {
+    items.style.display = 'block';
+    chevron.style.transform = 'rotate(0)';
+  } else {
+    items.style.display = 'none';
+    chevron.style.transform = 'rotate(-90deg)';
+  }
+}
+
+function resetAll() {
+  if (confirm('Reset all items? This will uncheck everything.')) {
+    state = {};
+    saveState();
+    DATA.forEach(cat => renderCategory(cat.id));
+    updateProgress();
+  }
+}
+
+// Initial render
+function init() {
+  const container = document.getElementById('categoriesContainer');
+  let collapsed = {};
+  try { collapsed = JSON.parse(localStorage.getItem('cancun-collapsed') || '{}'); } catch {}
+
+  let html = '';
+  DATA.forEach(cat => {
+    const isCollapsed = collapsed[cat.id] ? ' collapsed' : '';
+    const total = cat.items.length;
+    const done = getCheckedCount(cat.id);
+
+    html += `
+      <div class="category ${cat.colorClass}${isCollapsed}" id="cat-${cat.id}">
+        <div class="category-header" onclick="toggleCategory('${cat.id}')">
+          <div class="category-header-left">
+            <div class="category-icon">${cat.icon}</div>
+            <div class="category-title">${cat.title}</div>
+            <div class="category-count ${done === total ? 'all-done' : ''}" id="count-${cat.id}">${done} / ${total}</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="category-body">
+          <div class="items-list" id="items-${cat.id}"></div>
+        </div>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+  DATA.forEach(cat => renderCategory(cat.id));
+  updateProgress();
+}
+
+init();
+</script>
+
 </body>
 </html>
